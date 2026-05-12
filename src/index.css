@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-navy-900: #0F172A;
+  --color-slate-50: #F8FAFC;
+  --color-warm-card: #FFFDFB;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-slate-50 text-navy-900;
+  }
+}
+
+@layer components {
+  .scroll-area {
+    @apply overflow-y-auto;
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.slate.300') transparent;
+  }
+
+  .scroll-area::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scroll-area::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+
+  .chat-bubble-partner {
+    @apply bg-slate-100 border border-slate-200/50 rounded-tr-[16px] rounded-br-[16px] rounded-bl-[16px] rounded-tl-none;
+  }
+
+  .chat-bubble-user {
+    @apply bg-slate-800 text-white shadow-md rounded-tl-[16px] rounded-bl-[16px] rounded-br-[16px] rounded-tr-none;
+  }
+
+  .card-warm {
+    @apply bg-warm-card border border-slate-200 shadow-sm rounded-2xl;
+  }
+}
